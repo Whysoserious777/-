@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星尘纪元 · 增量游戏</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>✨</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">✨</div>
+        <div class="title">
+          <h1>星尘纪元</h1>
+          <p>采集星尘 · 点亮技能树</p>
+        </div>
+      </div>
+      <div class="topbar-stats">
+        <div class="stat-chip">
+          <span>星尘</span>
+          <strong id="stardust-display">0</strong>
+        </div>
+        <div class="stat-chip">
+          <span>每秒产出</span>
+          <strong id="prod-display">0</strong>
+        </div>
+        <div class="stat-chip highlight">
+          <span>技能点</span>
+          <strong id="sp-display">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 左列：点击采集 + 建筑工坊 -->
+      <div class="left-col">
+        <section class="panel click-panel" id="click-area">
+          <button id="click-btn" aria-label="点击采集星尘">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64" aria-hidden="true">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+            </svg>
+            <span>点击采集</span>
+          </button>
+          <div class="click-info">
+            <div class="info-item">点击产量<strong id="click-power">1</strong></div>
+            <div class="info-item">总点击<strong id="clicks-display">0</strong></div>
+            <div class="info-item">累计星尘<strong id="total-earned">0</strong></div>
+          </div>
+          <div id="float-layer" aria-hidden="true"></div>
+        </section>
+
+        <section class="panel shop-panel">
+          <div class="panel-head">
+            <h2>🛒 建筑工坊</h2>
+            <div class="buy-toggle" role="group" aria-label="购买数量">
+              <button data-amount="1" class="active">×1</button>
+              <button data-amount="10">×10</button>
+              <button data-amount="max">MAX</button>
+            </div>
+          </div>
+          <div id="shop-list"></div>
+        </section>
+      </div>
+
+      <!-- 右列：技能树 -->
+      <section class="panel skill-panel">
+        <div class="panel-head">
+          <h2>🌟 技能树</h2>
+          <div class="sp-badge">技能点<strong id="sp-display-2">0</strong></div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-label" id="milestone-text">下一个技能点：累计 0 / 500 星尘</div>
+          <div class="progress-track"><div class="progress-fill" id="milestone-fill"></div></div>
+        </div>
+        <div id="skill-tree"></div>
+        <div class="tree-legend">
+          <span><i class="dot learned"></i>已学习</span>
+          <span><i class="dot ready"></i>已解锁</span>
+          <span><i class="dot locked"></i>未解锁</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <button id="save-btn" class="ghost-btn">💾 保存</button>
+        <button id="reset-btn" class="ghost-btn danger">🗑️ 重置</button>
+      </div>
+      <span class="footer-tip">进度自动保存在浏览器中 · 每 15 秒</span>
+    </footer>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <div id="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="ghost-btn">取消</button>
+        <button id="modal-confirm" class="primary-btn">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
